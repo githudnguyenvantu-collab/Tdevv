@@ -1,0 +1,59 @@
+@{
+    ViewData["Title"] = "Design studio";
+    ViewData["Lead"] = "Everything that changes how the store looks and reads for customers lives here. Managing orders, products and users stays in Operations.";
+    ViewData["Hub"] = true;
+    ViewBag.Page = "a-set";
+}
+<div class="ab studio">
+    <partial name="_StudioHeader" />
+    <div id="as" hidden></div>
+
+    <div class="stu-grid">
+        <a class="stu-card" asp-action="Banner">
+            <span class="stu-ic"><svg class="i"><use href="#i-layers" /></svg></span>
+            <b>Homepage banner</b>
+            <p class="m">Slides, headlines, buttons and pictures of the big slider.</p>
+            <span class="stu-go">Open <svg class="i"><use href="#i-arrow" /></svg></span>
+        </a>
+        <a class="stu-card" asp-action="Homepage">
+            <span class="stu-ic"><svg class="i"><use href="#i-grid" /></svg></span>
+            <b>Homepage products</b>
+            <p class="m">Pick and order the products featured on the homepage.</p>
+            <span class="stu-go">Open <svg class="i"><use href="#i-arrow" /></svg></span>
+        </a>
+        <a class="stu-card" asp-action="Pages">
+            <span class="stu-ic"><svg class="i"><use href="#i-file" /></svg></span>
+            <b>Edit pages</b>
+            <p class="m">Click any text or picture on a storefront page and edit it with a live preview.</p>
+            <span class="stu-go">Open <svg class="i"><use href="#i-arrow" /></svg></span>
+        </a>
+        <a class="stu-card" asp-action="Chatbot">
+            <span class="stu-ic"><svg class="i"><use href="#i-chat" /></svg></span>
+            <b>Chatbot</b>
+            <p class="m">Name, welcome message and quick questions of the assistant.</p>
+            <span class="stu-go">Open <svg class="i"><use href="#i-arrow" /></svg></span>
+        </a>
+        <a class="stu-card" asp-action="Brand">
+            <span class="stu-ic"><svg class="i"><use href="#i-bolt" /></svg></span>
+            <b>Brand & notices</b>
+            <p class="m">Store name, brand colour, announcement bar, maintenance mode and exchange rate.</p>
+            <span class="stu-go">Open <svg class="i"><use href="#i-arrow" /></svg></span>
+        </a>
+        <a class="stu-card ops" asp-controller="Dashboard" asp-action="Index">
+            <span class="stu-ic"><svg class="i"><use href="#i-bag" /></svg></span>
+            <b>Back to Operations</b>
+            <p class="m">Orders, quotes, products, categories and users.</p>
+            <span class="stu-go">Open <svg class="i"><use href="#i-arrow" /></svg></span>
+        </a>
+    </div>
+
+    <div class="cd stu-pv">
+        <div class="hx"><div><h3>Live preview</h3><p class="m">This is how the homepage looks to your customers right now.</p></div><a class="bo" href="/" target="_blank" rel="noopener">Open in new tab</a></div>
+        <div class="stu-fr"><iframe src="/" title="Storefront preview" loading="lazy" data-notr></iframe></div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/admin-quotes-settings.js" asp-append-version="true"></script>
+    <script src="~/js/admin-workspace.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Brand & notices";
+    ViewData["Lead"] = "Store name, homepage headline, brand colour, announcement bar, maintenance mode and the exchange rate used to show prices.";
+    ViewBag.Page = "a-set";
+}
+<div class="ab studio">
+    <partial name="_StudioHeader" />
+    <div class="as-brand"><div id="as"></div></div>
+</div>
+@section Scripts {
+    <script src="~/js/admin-quotes-settings.js" asp-append-version="true"></script>
+    <script src="~/js/admin-workspace.js" asp-append-version="true"></script>
+}

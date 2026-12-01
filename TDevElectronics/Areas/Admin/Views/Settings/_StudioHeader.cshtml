@@ -1,0 +1,17 @@
+@* Đầu trang chung của xưởng giao diện: đường dẫn, tiêu đề, mô tả, nhãn "đang chỉnh trực tiếp" và nút xem cửa hàng *@
+@{
+    var title = ViewData["Title"] as string ?? "";
+    var lead = ViewData["Lead"] as string ?? "";
+    var hub = ViewData["Hub"] as bool? ?? false;
+}
+<div class="stu-h">
+    <div class="stu-t">
+        <p class="cr m"><a asp-area="Admin" asp-controller="Settings" asp-action="Index">Design studio</a>@if (!hub) { <text> &nbsp;/&nbsp; @title</text> }</p>
+        <h1>@title</h1>
+        <p class="m">@lead</p>
+    </div>
+    <div class="stu-a">
+        <span class="stu-live"><i></i>Changes apply to every visitor straight away.</span>
+        <a class="bo" href="/" target="_blank" rel="noopener">View storefront</a>
+    </div>
+</div>

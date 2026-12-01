@@ -1,0 +1,17 @@
+@using TDevElectronics.Helpers
+@model ProductItem
+@{
+    // Ảnh thật nếu có, không thì ảnh thay thế theo danh mục; null = 7 sản phẩm gốc còn dùng hình minh họa CSS của template
+    var img = ImageUrls.ForCard(Model.Key, Model.ImageUrl, Model.CategorySlug);
+    var card = img is null ? null : ImageUrls.Card(img);
+}
+<div class="pc" data-k="@Model.Key">
+    <a class="ph @Model.Key@(img is null ? "" : " has-pim")" asp-controller="Product" asp-action="Detail" asp-route-sku="@Model.Sku" aria-label="@Model.Name">@if (img is not null) { <img class="pim" src="@card" srcset="@(card != img ? $"{card} {ImageUrls.CardW}w, {img} {ImageUrls.DetailW}w" : null)" sizes="(max-width: 700px) 92vw, (max-width: 1100px) 46vw, 380px" width="@ImageUrls.CardW" height="@ImageUrls.CardH" alt="@Model.Name" loading="lazy" decoding="async" /> }<svg class="i hr"><use href="#i-heart" /></svg></a>
+    <small class="br">@Model.Brand.ToUpperInvariant()</small>
+    <b>@Model.Name</b>
+    <p class="sp">@Model.Spec<br>@if (Model.Reviews > 0) { <span class="st">★</span> <text>@Model.Rating (@Model.Reviews)</text> } else { <span class="m">No reviews yet</span> }</p>
+    <h3 class="pr">@Model.PriceText</h3>
+    <span class="tg@(Model.IsLowStock || Model.Stock <= 0 ? " a" : "")">@(Model.Stock <= 0 ? "Out of stock" : Model.IsLowStock ? Model.StockLabel : "In stock")</span>
+    @* Không có href: app.js thêm vào giỏ ngay tại thẻ; có href thì page-fx.js sẽ chuyển trang trước. *@
+    <a class="bx">Add to Cart</a>
+</div>

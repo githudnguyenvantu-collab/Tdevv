@@ -1,0 +1,60 @@
+@model ReviewListViewModel
+@{
+    ViewData["Title"] = "Reviews";
+    ViewBag.Page = "a-rev";
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+    string Stars(int n) => new string('★', n) + new string('☆', 5 - n);
+}
+<div class="ab">
+    <h1>Product reviews</h1>
+    <p class="m">@(Model.VisibleCount + Model.HiddenCount) reviews from customers who received their order. Hide a review to remove it from the storefront and from the product rating.</p>
+
+    <div class="tabs">
+        <a class="@(string.IsNullOrEmpty(Model.Status) ? "on" : "")" asp-action="Index" asp-route-keyword="@Model.Keyword">All (@(Model.VisibleCount + Model.HiddenCount))</a>
+        <a class="@(Model.Status == "visible" ? "on" : "")" asp-action="Index" asp-route-status="visible" asp-route-keyword="@Model.Keyword">Visible (@Model.VisibleCount)</a>
+        <a class="@(Model.Status == "hidden" ? "on" : "")" asp-action="Index" asp-route-status="hidden" asp-route-keyword="@Model.Keyword">Hidden (@Model.HiddenCount)</a>
+    </div>
+
+    <form method="get" class="tl" role="search">
+        <input type="hidden" name="status" value="@Model.Status" />
+        <div class="sf"><svg class="i"><use href="#i-search" /></svg><input name="keyword" value="@Model.Keyword" placeholder="Search product, customer or comment" /></div>
+        <button class="bo" type="submit">Search</button>
+    </form>
+
+    <div class="tw">
+        <table>
+            <tr><th>Product</th><th>Customer</th><th>Rating</th><th>Comment</th><th>Date</th><th>Status</th><th>Action</th></tr>
+            @foreach (var r in Model.Reviews.Items)
+            {
+                <tr>
+                    <td><b>@r.ProductName</b><br /><small class="m">@r.ProductSku</small></td>
+                    <td>@r.UserName<br /><small class="m">@r.Email</small></td>
+                    <td data-notr><span class="stars">@Stars(r.Rating)</span></td>
+                    <td data-notr style="max-width:340px;white-space:pre-wrap;overflow-wrap:anywhere">@(string.IsNullOrWhiteSpace(r.Comment) ? "-" : r.Comment)</td>
+                    <td data-notr>@r.CreatedAt.ToString("yyyy-MM-dd")</td>
+                    <td><span class="tg @(r.Status == "visible" ? "b" : "")">@(r.Status == "visible" ? "Visible" : "Hidden")</span></td>
+                    <td>
+                        <div class="acts">
+                            <form asp-action="SetStatus" method="post">
+                                <input type="hidden" name="id" value="@r.Id" />
+                                <input type="hidden" name="status" value="@(r.Status == "visible" ? "hidden" : "visible")" />
+                                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                <button class="bo sm" type="submit">@(r.Status == "visible" ? "Hide" : "Show")</button>
+                            </form>
+                            <form asp-action="Delete" method="post" onsubmit="return confirm('Delete this review permanently?')">
+                                <input type="hidden" name="id" value="@r.Id" />
+                                <input type="hidden" name="returnUrl" value="@returnUrl" />
+                                <button class="bo sm dg" type="submit">Delete</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Reviews.Items.Any())
+            {
+                <tr><td colspan="7" class="m">No reviews found.</td></tr>
+            }
+        </table>
+    </div>
+    <partial name="_Pagination" model="(Model.Reviews.Page, Model.Reviews.TotalPages)" />
+</div>

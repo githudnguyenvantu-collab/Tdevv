@@ -1,0 +1,14 @@
+@{
+    ViewData["Title"] = "Chatbot";
+    ViewData["Lead"] = "Set the chatbot name, welcome message, quick questions and answers that customers see.";
+    ViewBag.Page = "a-set";
+}
+<div class="ab studio">
+    <partial name="_StudioHeader" />
+    <div id="as" hidden></div>
+    <div id="acb"></div>
+</div>
+@section Scripts {
+    <script src="~/js/admin-quotes-settings.js" asp-append-version="true"></script>
+    <script src="~/js/admin-workspace.js" asp-append-version="true"></script>
+}

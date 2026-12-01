@@ -1,0 +1,154 @@
+@{
+    ViewData["Title"] = "Business Buying";
+    ViewBag.Page = "business-buying";
+}
+
+<section class="pg abp bb" id="business-buying">
+    <p class="cr m"><a asp-controller="Home" asp-action="Index">Home</a> &nbsp;/&nbsp; Business / How business buying works</p>
+
+    <!-- Hero: tiêu đề, ảnh sản phẩm xếp chồng và 3 con số nổi bật -->
+    <div class="b-hero bb-hero">
+        <div class="b-txt">
+            <span class="b-k">For business teams</span>
+            <h1>Business buying, made simple.</h1>
+            <p class="b-lead">From your first quote to the last delivery, here is how TDev helps your team get equipped.</p>
+            <div class="b-btns">
+                <a class="bt" asp-controller="Quotes" asp-action="Rfq">Request a bulk quote <svg class="i"><use href="#i-arrow" /></svg></a>
+                <a class="b-ghost" asp-controller="Shop" asp-action="Index">Browse products</a>
+            </div>
+        </div>
+
+        <div class="b-vis" aria-hidden="true">
+            <div class="ph laptop b1"></div>
+            <div class="ph phone b2"></div>
+            <div class="ph headphones b3"></div>
+            <div class="b-float">
+                <span class="ib t2c"><svg class="i"><use href="#i-clock" /></svg></span>
+                <div><b>Quote within 1 business day</b></div>
+            </div>
+        </div>
+
+        <div class="b-stats">
+            <div class="b-stat">
+                <span class="ib"><svg class="i"><use href="#i-clock" /></svg></span>
+                <div><div class="b-num">1 day</div><small class="m">Quote turnaround</small></div>
+            </div>
+            <div class="b-stat">
+                <span class="ib t2c"><svg class="i"><use href="#i-layers" /></svg></span>
+                <div><div class="b-num">Up to 12%</div><small class="m">Volume savings</small></div>
+            </div>
+            <div class="b-stat">
+                <span class="ib t3c"><svg class="i"><use href="#i-users" /></svg></span>
+                <div><div class="b-num">10+ units</div><small class="m">Team pricing starts</small></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3 bước: đường nối nét đứt + số bước + biểu tượng -->
+    <div class="b-sec">
+        <div class="b-h"><h2>How it works</h2></div>
+        <ol class="b-steps bb-steps">
+            <li class="bb-rv">
+                <span class="b-n">1</span>
+                <span class="bb-ic"><svg class="i"><use href="#i-file" /></svg></span>
+                <h3>Tell us what you need</h3>
+                <p class="m">Send a bulk quote request with the devices, quantities and your target delivery date.</p>
+            </li>
+            <li class="bb-rv">
+                <span class="b-n">2</span>
+                <span class="bb-ic t2c"><svg class="i"><use href="#i-mail" /></svg></span>
+                <h3>Receive a tailored quote</h3>
+                <p class="m">Your account specialist checks stock and replies with volume pricing within one business day.</p>
+            </li>
+            <li class="bb-rv">
+                <span class="b-n">3</span>
+                <span class="bb-ic t3c"><svg class="i"><use href="#i-check" /></svg></span>
+                <h3>Approve and pay your way</h3>
+                <p class="m">Accept the quote, then pay by card, bank transfer or Net 30 invoice with a purchase order.</p>
+            </li>
+        </ol>
+    </div>
+
+    <!-- Thanh trượt số lượng: làm nổi bật mức giá đội nhóm đang áp dụng -->
+    <div class="b-sec">
+        <div class="b-h"><h2>See where your team lands</h2></div>
+        <div class="bb-calc" id="bb-calc">
+            <div class="bb-top">
+                <div>
+                    <small class="m">Devices in your order</small>
+                    <div class="bb-qty"><b id="bb-n">10</b> <span>devices</span></div>
+                </div>
+                <span class="tg" id="bb-tag">Team pricing</span>
+            </div>
+            <input id="bb-range" type="range" min="1" max="50" value="10" aria-label="Number of devices">
+            <div class="bb-scale"><span>1</span><span>10</span><span>25</span><span>50+</span></div>
+            <div class="bb-tiers">
+                <div class="bb-tier" data-tier="0">
+                    <span class="ib"><svg class="i"><use href="#i-bag" /></svg></span>
+                    <b>1–9 devices</b>
+                    <small class="m">Standard retail pricing</small>
+                </div>
+                <div class="bb-tier" data-tier="1">
+                    <span class="ib t2c"><svg class="i"><use href="#i-users" /></svg></span>
+                    <b>10–24 devices</b>
+                    <small class="m">Team pricing starts here</small>
+                </div>
+                <div class="bb-tier" data-tier="2">
+                    <span class="ib t3c"><svg class="i"><use href="#i-bolt" /></svg></span>
+                    <b>25+ devices</b>
+                    <small class="m">Best rate, up to 12% savings</small>
+                </div>
+            </div>
+            <p class="m bb-note" id="bb-note">Team pricing starts from 10 units and improves at 25+.</p>
+        </div>
+    </div>
+
+    <!-- Ưu đãi & cam kết -->
+    <div class="b-sec">
+        <div class="b-h"><h2>Built for finance and IT teams</h2></div>
+        <div class="b-cards">
+            <div class="b-card">
+                <span class="ib"><svg class="i"><use href="#i-layers" /></svg></span>
+                <h3>Up to 12% volume savings</h3>
+                <p class="m">Team pricing starts from 10 units and improves at 25+.</p>
+            </div>
+            <div class="b-card">
+                <span class="ib t2c"><svg class="i"><use href="#i-truck" /></svg></span>
+                <h3>One coordinated delivery</h3>
+                <p class="m">We ship your whole order together, on a schedule that fits your rollout.</p>
+            </div>
+            <div class="b-card">
+                <span class="ib t3c"><svg class="i"><use href="#i-file" /></svg></span>
+                <h3>Tax invoices &amp; purchase orders</h3>
+                <p class="m">Clean paperwork for your finance team, with a dedicated account specialist.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cách thanh toán -->
+    <div class="b-sec">
+        <div class="b-h"><h2>Pay your way</h2></div>
+        <div class="bb-pay">
+            <span><svg class="i"><use href="#i-bag" /></svg>Card</span>
+            <span><svg class="i"><use href="#i-home" /></svg>Bank transfer</span>
+            <span><svg class="i"><use href="#i-file" /></svg>Net 30 invoice</span>
+            <span><svg class="i"><use href="#i-box" /></svg>Purchase order</span>
+        </div>
+    </div>
+
+    <!-- Khối kêu gọi hành động -->
+    <div class="b-band">
+        <div>
+            <h3>Ready to equip your team?</h3>
+            <p>Tell us what you need and we will send a tailored quote within one business day.</p>
+        </div>
+        <div class="b-btns">
+            <a class="bw" asp-controller="Quotes" asp-action="Rfq">Request a bulk quote <svg class="i"><use href="#i-arrow" /></svg></a>
+            <a class="b-ghost" asp-controller="Shop" asp-action="Index">Browse products</a>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/js/business-buying.js" asp-append-version="true"></script>
+}

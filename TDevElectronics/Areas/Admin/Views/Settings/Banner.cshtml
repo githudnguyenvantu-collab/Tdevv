@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Homepage banner";
+    ViewData["Lead"] = "Add, reorder, edit or remove the slides of the big slider on your homepage and change their pictures.";
+    ViewBag.Page = "a-set";
+}
+<div class="ab studio">
+    <partial name="_StudioHeader" />
+    <div id="as" hidden></div>
+    <div id="ahb"></div>
+</div>
+@section Scripts {
+    <script src="~/js/hero.js" asp-append-version="true"></script>
+    <script src="~/js/admin-quotes-settings.js" asp-append-version="true"></script>
+    <script src="~/js/admin-workspace.js" asp-append-version="true"></script>
+}

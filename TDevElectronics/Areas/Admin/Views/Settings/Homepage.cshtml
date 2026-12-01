@@ -1,0 +1,15 @@
+@{
+    ViewData["Title"] = "Homepage products";
+    ViewData["Lead"] = "Choose which products are featured on your homepage and in what order.";
+    ViewBag.Page = "a-set";
+}
+<div class="ab studio">
+    <partial name="_StudioHeader" />
+    <div id="as" hidden></div>
+    <div id="ahp"></div>
+</div>
+@section Scripts {
+    <script src="~/js/home-products.js" asp-append-version="true"></script>
+    <script src="~/js/admin-quotes-settings.js" asp-append-version="true"></script>
+    <script src="~/js/admin-workspace.js" asp-append-version="true"></script>
+}

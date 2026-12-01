@@ -1,0 +1,219 @@
+/* ==========================================================================
+   catalog-xl.css: trang danh mục (điện thoại, laptop, âm thanh, bàn ghế & nội thất, máy in, phụ kiện)
+   - Thẻ sản phẩm RỘNG và CAO hơn: bỏ cột tiêu đề 210px bên trái của .band, mở rộng khung trang,
+     ảnh sản phẩm cao hơn (tỉ lệ 1.1), chữ và nút lớn hơn.
+   - Ảnh sắc nét: nạp bản ảnh -card 800px (xem product-img.js / ImageUrls.cs).
+   File này PHẢI nằm sau main.css và trước mobile.css.
+   ========================================================================== */
+
+/* khung trang danh mục rộng hơn (trước: 1180px) */
+.pg.cat {
+    max-width: 1400px
+}
+
+/* ---- Banner đầu trang danh mục: lớn hơn, ảnh không bị kéo giãn mờ ---- */
+.cat .chero {
+    grid-template-columns: 1fr 1.25fr;
+    gap: 44px;
+    padding: 44px
+}
+
+    .cat .chero > .ph {
+        aspect-ratio: 1.6;
+        min-height: 340px;
+        border-radius: 26px
+    }
+
+.cat .c1 {
+    grid-template-columns: 1fr 1.25fr;
+    padding: 48px;
+    gap: 44px
+}
+
+    .cat .c1 .ph {
+        aspect-ratio: 1.5;
+        min-height: 340px
+    }
+
+.cat .c2 {
+    grid-template-columns: 1fr 1.25fr
+}
+
+    .cat .c2 > .ph {
+        aspect-ratio: 1.4;
+        min-height: 340px
+    }
+
+.cat .ph.cimg {
+    background-size: cover;
+    background-position: center;
+    image-rendering: auto
+}
+
+/* ---- Nhóm sản phẩm (điện thoại theo mức giá): tiêu đề nằm trên, lưới chiếm toàn chiều rộng ---- */
+.cat .band {
+    grid-template-columns: minmax(0,1fr);
+    gap: 18px;
+    padding: 34px 0
+}
+
+    .cat .band h2 {
+        font-size: 28px
+    }
+
+/* ---- Lưới thẻ: mỗi thẻ tối thiểu 300px (≈3-4 cột máy tính, 2 cột máy tính bảng, 1 cột điện thoại) ---- */
+.cat .bg4, .cat .bg4x {
+    grid-template-columns: repeat(auto-fill,minmax(300px,1fr));
+    gap: 26px;
+    align-items: stretch
+}
+
+@media(max-width:700px) {
+    .cat .bg4, .cat .bg4x {
+        grid-template-columns: minmax(0,1fr);
+        gap: 20px
+    }
+}
+
+/* ---- Thẻ sản phẩm .kc ---- */
+.cat .kc {
+    padding: 20px;
+    border-radius: 24px;
+    gap: 6px
+}
+
+    .cat .kc .ph, .cat .gi .kc .ph {
+        aspect-ratio: 1.1;
+        border-radius: 18px;
+        margin-bottom: 14px;
+        background-color: var(--t1)
+    }
+
+    .cat .kc .br {
+        font-size: 13px;
+        letter-spacing: .05em
+    }
+
+    .cat .kc > b {
+        font-size: 19px;
+        line-height: 1.3
+    }
+
+    .cat .kc .sp {
+        font-size: 14.5px;
+        line-height: 1.5;
+        margin: 6px 0
+    }
+
+    .cat .kc .tg {
+        font-size: 12.5px;
+        padding: 5px 14px
+    }
+
+    .cat .kc .kf {
+        padding-top: 18px;
+        gap: 14px
+    }
+
+        .cat .kc .kf h3, .cat .kc .kf .pr {
+            font-size: 24px
+        }
+
+    .cat .kc .kx {
+        height: 52px;
+        min-height: 52px;
+        font-size: 15px;
+        border-radius: 14px
+    }
+
+    .cat .kc:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 18px 40px rgba(15,23,42,.12)
+    }
+
+.cat .kc {
+    transition: transform .2s,box-shadow .2s
+}
+
+/* ---- Laptop (dạng dòng): ảnh to hơn ---- */
+.cat .lrow {
+    grid-template-columns: 280px minmax(0,1fr) 170px 240px;
+    gap: 30px;
+    padding: 18px 28px 18px 18px;
+    min-height: 210px;
+    border-radius: 24px
+}
+
+    .cat .lrow .ph {
+        aspect-ratio: 1.25;
+        border-radius: 18px
+    }
+
+    .cat .lrow h3 {
+        font-size: 22px
+    }
+
+    .cat .lrow .sp {
+        font-size: 14.5px
+    }
+
+    .cat .lrow .pe h3, .cat .lrow .pe .pr {
+        font-size: 24px
+    }
+
+    .cat .lrow .kx {
+        height: 52px;
+        min-height: 52px;
+        font-size: 15px
+    }
+
+@media(max-width:1100px) {
+    .cat .lrow {
+        grid-template-columns: 220px minmax(0,1fr) 220px
+    }
+
+        .cat .lrow > :nth-child(3) {
+            display: none
+        }
+}
+
+@media(max-width:900px) {
+    .cat .lrow {
+        grid-template-columns: 150px minmax(0,1fr);
+        min-height: 0;
+        gap: 14px 18px;
+        padding: 14px
+    }
+
+        .cat .lrow > :nth-child(3) {
+            display: block
+        }
+}
+
+@media(max-width:560px) {
+    .cat .lrow {
+        grid-template-columns: minmax(0,1fr)
+    }
+
+        .cat .lrow .ph {
+            aspect-ratio: 1.4
+        }
+}
+
+/* ---- Dải cuộn ngang (rail) và so sánh nhanh ---- */
+.cat .rail .kc {
+    flex-basis: 320px
+}
+
+@media(max-width:560px) {
+    .cat .rail .kc {
+        flex-basis: 260px
+    }
+}
+
+/* ---- Ảnh <img> trong thẻ: nét hơn ---- */
+.ph > img.pim {
+    image-rendering: auto;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden
+}

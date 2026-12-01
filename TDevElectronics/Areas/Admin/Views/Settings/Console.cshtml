@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Console settings";
+    ViewData["Lead"] = "Your own admin preferences: display name, theme, table density and which alerts you receive.";
+    ViewBag.Page = "a-set";
+}
+<div class="ab studio">
+    <partial name="_StudioHeader" />
+    <div class="as-console"><div id="as"></div></div>
+</div>
+@section Scripts {
+    <script src="~/js/admin-quotes-settings.js" asp-append-version="true"></script>
+    <script src="~/js/admin-workspace.js" asp-append-version="true"></script>
+}

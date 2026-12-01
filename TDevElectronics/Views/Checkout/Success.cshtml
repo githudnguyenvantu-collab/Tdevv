@@ -1,0 +1,97 @@
+@model OrderSummary
+@inject TDevElectronics.Services.Email.IEmailService Mail
+@using TDevElectronics.Helpers
+@{
+    ViewData["Title"] = "Order confirmed";
+    ViewBag.Page = "success";
+
+    var first = (Model.Name ?? "").Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? "there";
+    var instalment = Math.Floor(Model.Total * 100m / 4m) / 100m;
+    var note = Model.PaymentKey switch
+    {
+        "bank" => $"Please transfer {Fmt.Money(Model.Total)} within 5 days using reference {Model.Ref}. We ship as soon as it arrives.",
+        "net30" => "Your invoice is due 30 days after delivery.",
+        "bnpl" => $"Your first payment of {Fmt.Money(instalment)} was taken. The next 3 follow every 2 weeks.",
+        "cod" => $"Please have {Fmt.Money(Model.Total)} ready for the courier.",
+        _ => "Payment received. We’re preparing your order."
+    };
+}
+
+@* Trang xác nhận đơn (Phần việc C). Dữ liệu lấy từ Session do CheckoutController.PlaceOrder ghi lại.
+   Nếu chưa có đơn nào, controller chuyển về giỏ hàng. *@
+<section class="pg " id="success">
+    <p class="cr m">Home &nbsp;/&nbsp; Cart / Checkout / Confirmation</p>
+    <div class="ok-wrap ok-play" style="margin-bottom:24px">
+        <div class="ok-hero">
+            <div class="ok-confetti" aria-hidden="true">
+                @for (var i = 0; i < 30; i++)
+                {
+                    <i style="--x:@((i * 37 % 100))%;--d:@((i % 6) * 0.1)s;--r:@((i * 53) % 360)deg"></i>
+                }
+            </div>
+            <div class="ok-ring"><svg viewBox="0 0 52 52"><circle class="ok-c" cx="26" cy="26" r="23" /><path class="ok-t" d="M15 27l8 8 14-16" /></svg></div>
+            <h2>Nice choice, @first. Your order is in!</h2>
+            <p class="ok-sub">We’ve received your order and we’re getting it ready.</p>
+            <span class="ok-ref"><span>Order code</span><b>@Model.Ref</b></span>
+        </div>
+        <div class="ok-tiles">
+            <div class="ok-tile"><span class="ib"><svg class="i"><use href="#i-bag" /></svg></span><small class="m">Total</small><b>@Fmt.Money(Model.Total)</b></div>
+            <div class="ok-tile"><span class="ib t2c"><svg class="i"><use href="#i-shield" /></svg></span><small class="m">Payment</small><b>@Model.PaymentStatus</b></div>
+            <div class="ok-tile"><span class="ib t3c"><svg class="i"><use href="#i-truck" /></svg></span><small class="m">Delivery</small><b>@Model.Eta</b></div>
+        </div>
+        <ol class="ok-tl">
+            <li class="done"><span class="ok-dot"><svg class="i"><use href="#i-check" /></svg></span><b>Order placed</b></li>
+            <li class="done"><span class="ok-dot"><svg class="i"><use href="#i-bag" /></svg></span><b>Payment</b></li>
+            <li class="now"><span class="ok-dot"><svg class="i"><use href="#i-box" /></svg></span><b>Packing</b></li>
+            <li><span class="ok-dot"><svg class="i"><use href="#i-truck" /></svg></span><b>On the way</b></li>
+            <li><span class="ok-dot"><svg class="i"><use href="#i-home" /></svg></span><b>Delivered</b></li>
+        </ol>
+        <div class="ok-card"><p class="m"><b>@Model.PaymentName</b><br>@note</p>@if (Mail.IsConfigured) { <p class="ok-mail"><svg class="i"><use href="#i-mail" /></svg>We email your order confirmation to @Model.Email.</p> }</div>
+        <div class="ok-acts">
+            <a class="bt" asp-controller="Account" asp-action="Index">View my orders <svg class="i"><use href="#i-arrow" /></svg></a>
+            <a class="bo" asp-controller="Shop" asp-action="Index">Continue shopping</a>
+        </div>
+    </div>
+
+    <div class="lay2 osum">
+        <div class="cd">
+            <h3>Order @Model.Ref</h3>
+            <div class="tw">
+                <table>
+                    <tr><th>Product</th><th>SKU</th><th>Quantity</th><th>Price</th></tr>
+                    @foreach (var l in Model.Lines)
+                    {
+                        <tr><td><b>@l.Name</b></td><td>@l.Sku</td><td>@l.Qty</td><td>@Fmt.Money(l.Line)</td></tr>
+                    }
+                </table>
+            </div>
+            <div class="g2s">
+                <div class="cd ln">
+                    <h3>Deliver to</h3>
+                    <p class="m">@Model.Name<br>@Model.ShipTo</p>
+                </div>
+                <div class="cd ln">
+                    <h3>Pay with</h3>
+                    <p class="m">@Model.PaymentName@(Model.PaymentStatus == Model.PaymentName ? "" : " · " + Model.PaymentStatus)</p>
+                </div>
+            </div>
+        </div>
+        <aside class="cd sum">
+            <h3>Order summary</h3>
+            <p class="sl"><span class="m">Subtotal</span><b>@Fmt.Money(Model.Subtotal)</b></p>
+            <p class="sl"><span class="m">Shipping</span><b>@(Model.Shipping == 0 ? "Free" : Fmt.Money(Model.Shipping))</b></p>
+            <p class="sl"><span class="m">Tax (10%)</span><b>@Fmt.Money(Model.Tax)</b></p>
+            @if (Model.Fee > 0)
+            {
+                <p class="sl"><span class="m">Payment fee</span><b>@Fmt.Money(Model.Fee)</b></p>
+            }
+            <hr>
+            <p class="sl"><b>Total</b><b class="tot">@Fmt.Money(Model.Total)</b></p>
+            <a class="bo wd" asp-controller="Shop" asp-action="Index">Continue shopping</a>
+        </aside>
+    </div>
+</section>
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/checkout.css" asp-append-version="true" />
+}
